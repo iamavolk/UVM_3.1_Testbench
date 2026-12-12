@@ -1,12 +1,14 @@
 export OBJCACHE     ?= ccache
 
 UVM_HOME            ?= $(HOME)/uvm-verilator
-UVM_SRC             = $(UVM_HOME)/src
-TEST_NAME           ?= base_test
+UVM_SRC             ?= $(UVM_HOME)/src
+TEST_NAME           ?=
+
+FILEDIR             ?= filelists
 
 ROOT                := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
-TOP                 ?= top
-FILES               ?= $(ROOT)/uvm_files.f
+TOP                 ?= tb_top
+FILES               ?= $(ROOT)/$(FILEDIR)/uvm_files.f
 BUILD_DIR           ?= $(ROOT)/.obj_dir
 BUILD_DIR_COV       ?= $(ROOT)/.obj_dir_cov
 SEED                ?= $(shell date +%s)

@@ -2,3 +2,9 @@
 .xsim/
 .xsim_sim/
 .obj_dir/
+
+obj_dir/
+misc/
+
+spec.md
+howto.md
