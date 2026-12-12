@@ -81,7 +81,7 @@ module fifo_reg_chain_wconv #(
     always_ff @(posedge i_clk, negedge i_rstn) begin: register_chain
         if (!i_rstn)
             data_q <= '0;
-        else if (i_clearfifo)
+        else if (i_clearfifo)   // separated due to clearer intent: async reset vs sync clearfifo
             data_q <= '0;
         else foreach (data_q[i])
             if (reg_en[i])
@@ -98,7 +98,7 @@ module fifo_reg_chain_wconv #(
         if(!i_rstn)
             out_word_offset <= 0;
         else if (i_clearfifo)
-            out_word_offset <= 0;
+            out_word_offset <= 0; // same concern as line 84
         else if (i_pop && !empty)
             // Reset when overflow, otherwise count up
             out_word_offset <= ( out_word_offset == LAST_ELEM ) ? 0 : out_word_offset + 1;
@@ -121,7 +121,7 @@ module fifo_reg_chain_wconv #(
 
             if (i_push && !down_flag && !full)
                 ptr_d = ptr_q + 1;
-            if (!i_push && down_flag)           //  down_flag => non-empty fifo
+            if (!i_push && down_flag)           //  down_flag -> non-empty fifo
                 ptr_d = ptr_q - 1;
         end
     end: pointer_counter_next
@@ -153,8 +153,7 @@ module fifo_reg_chain_wconv #(
                     mux_sel[i + 1] = 1;
                 end: last_subword_to_pushout
 
-                else
-                begin: not_the_last_one
+                else begin: not_the_last_one
                     mux_sel[i] = 1;
                 end: not_the_last_one
 
